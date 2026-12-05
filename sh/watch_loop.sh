@@ -27,7 +27,7 @@ while true; do
       status=0
       $COMPOSE run --rm generator >> "$CONTROL_DIR/generate.log" 2>&1 || status=$?
       echo "=== $(date -Is) done status=$status ===" >> "$CONTROL_DIR/generate.log"
-      touch "$CONTROL_DIR/run.done"
+      printf "%s\n" "$status" > "$CONTROL_DIR/run.done"
       flock -u 9
     fi
     exec 9>&-
