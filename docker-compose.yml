@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  generator:
+    build: .
+    image: gd-price-generator:local
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      PRICE_INPUT_DIR: /data/in
+      MEDIA_ROOT: /data/media
+      OUTPUT_DIR: /data/out
+    volumes:
+      - ${PRICE_INPUT_DIR:?set PRICE_INPUT_DIR in .env}:/data/in:ro
+      - ${IMAGES_DIR:?set IMAGES_DIR in .env}:/data/media/images:ro
+      - ${VIDEO_DIR:?set VIDEO_DIR in .env}:/data/media/video:ro
+      - ${OUTPUT_DIR:?set OUTPUT_DIR in .env}:/data/out

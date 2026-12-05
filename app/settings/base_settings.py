@@ -1,4 +1,4 @@
-from settings.base import BASE_DIR
+from settings.base import OUTPUT_DIR, PRICE_INPUT_DIR
 
 SIZES = ["ns", "3xs", "2xs", "xs", "s", "m", "l", "xl", "2xl", "3xl", "4xl", "5xl"]
 
@@ -19,7 +19,7 @@ SIZES_K = [
 
 xls_files_list = {
     "good_opt": {
-        "file": BASE_DIR.parent / "price" / "good-opt.xls",
+        "file": PRICE_INPUT_DIR / "good-opt.xls",
         "sheet": "Каталог Молодежной одежды GOOD",
         "cols": {
             0: "product_code",
@@ -69,7 +69,7 @@ xls_files_list = {
     },
     "good_info": {
         # 'file': BASE_DIR / 'in' / 'good-info.xls',
-        "file": BASE_DIR.parent / "price" / "good-info.xls",
+        "file": PRICE_INPUT_DIR / "good-info.xls",
         "sheet": "Молодежной одежды GOOD",
         "cols": {
             0: "product_code",
@@ -87,14 +87,14 @@ xls_files_list = {
         "skip_brands": [],
     },
     "images": {
-        "file": BASE_DIR / "out" / "images_files.csv",
+        "file": OUTPUT_DIR / "images_files.csv",
         "cols": {0: "product_code", 1: "images"},
         "skip_rows": 0,
         "skip_empty_fields": [],
         "skip_brands": [],
     },
     "video": {
-        "file": BASE_DIR / "out" / "video_files.csv",
+        "file": OUTPUT_DIR / "video_files.csv",
         "cols": {0: "product_code", 1: "video"},
         "skip_rows": 0,
         "skip_empty_fields": [],

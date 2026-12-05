@@ -13,7 +13,7 @@ from functools import reduce
 
 import re
 
-from settings.base import BASE_DIR
+from settings.base import MEDIA_ROOT, OUTPUT_DIR
 from settings.base_settings import SIZES, SIZES_K, xls_files_list
 from settings.config import get_config
 
@@ -131,11 +131,9 @@ class PriceGenerator:
         logger.debug(data_frame)
 
         self._print_message("Обработано %s артиклей" % media_files_count)
+        with open(OUTPUT_DIR / ("no_%s_list.txt" % media_type), "w") as outfile:
+            outfile.write("\n".join(not_found_list))
         if not_found_list:
-            with open(
-                BASE_DIR / "out" / ("no_%s_list.txt" % media_type), "w"
-            ) as outfile:
-                outfile.write("\n".join(not_found_list))
             self._print_message("У %s из них нет ни одного файла" % len(not_found_list))
             self._print_message(
                 "Список этих артиклей записан в ./out/no_%s_list.txt" % media_type
@@ -286,7 +284,7 @@ class PriceGenerator:
 
         res_df = pd.DataFrame(list(data))
         res_df.to_csv(
-            BASE_DIR / "out" / "main_price.csv", encoding="utf-8", index=False, sep="\t"
+            OUTPUT_DIR / "main_price.csv", encoding="utf-8", index=False, sep="\t"
         )
 
     def get_opt_price(self):
@@ -306,7 +304,7 @@ class PriceGenerator:
         res_df = pd.DataFrame(list(data))
         logger.debug(res_df)
         res_df.to_csv(
-            BASE_DIR / "out" / "opt_price.csv", encoding="utf-8", index=False, sep="\t"
+            OUTPUT_DIR / "opt_price.csv", encoding="utf-8", index=False, sep="\t"
         )
 
     def get_price(self):
@@ -333,7 +331,8 @@ class PriceGenerator:
         self.get_opt_price()
         self._print_message("opt_price.csv сгенерирован")
 
-    def __init__(self, media_path=BASE_DIR):
+    def __init__(self, media_path=None):
         self.data_frame = pd.DataFrame()
-        self.media_path = media_path
+        self.media_path = media_path or MEDIA_ROOT
         self.user_groups = get_config().user_groups
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

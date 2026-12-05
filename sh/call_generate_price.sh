@@ -1,14 +1,24 @@
 #!/bin/bash
 set -euo pipefail
 
-echo "generate price"
-
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-APP_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-cd "$SCRIPT_DIR"
-./remove_old_files.sh
+. "$SCRIPT_DIR/compose.sh"
 
-PYTHONIOENCODING=utf8 "$APP_DIR/.venv/bin/python" "$APP_DIR/app/app.py"
+cd "$REPO_DIR"
 
-echo "generate price end"
+if [ -f .env ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . ./.env
+  set +a
+fi
+
+CONTROL_DIR="${CONTROL_DIR:-$REPO_DIR/../../data/price/control}"
+mkdir -p "$CONTROL_DIR"
+
+exec 9>"$CONTROL_DIR/generate.lock"
+flock 9
+
+$COMPOSE run --rm generator
