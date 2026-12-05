@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.venv
+.venv*
+.idea
+__pycache__
+*.pyc
+.ruff_cache
+out
+in
+images
+video
+*.xls
+*.csv

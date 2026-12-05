@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from pydantic import Field
@@ -9,6 +10,10 @@ from pydantic_settings import (
 
 
 BASE_DIR = Path(__file__).parent.parent.parent
+
+PRICE_INPUT_DIR = Path(os.environ.get("PRICE_INPUT_DIR", BASE_DIR.parent / "price"))
+MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR))
+OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", BASE_DIR / "out"))
 
 
 # class AliasOnlyEnvSettingsSource(PydanticBaseEnvSettingsSource):
