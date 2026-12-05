@@ -1,34 +1,20 @@
 #!/bin/bash
+set -euo pipefail
 
 echo "generate price"
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
+echo "$APP_DIR"
+/bin/ls -lah "$APP_DIR"
 
-PATH=$(pwd)
-
-echo $PATH
-
-/bin/ls -lah $PATH/gd_price_generator/
-
-$PATH/gd_price_generator/sh/remove_old_files.sh
-
-# source $PATH/gd_price_generator/.venv/bin/activate
-
-
-# /usr/bin/python3 -m venv $PATH/gd_price_generator/.venvphp
-
-# source $PATH/gd_price_generator/.venvphp/bin/activate
-
-#PYTHONIOENCODING=utf8 pip3 freeze
-
-#PYTHONIOENCODING=utf8 python3 ../gd_price_generator.py
-
-# /usr/bin/pip install -r $PATH/gd_price_generator/requirements.txt
-
+cd "$SCRIPT_DIR"
+./remove_old_files.sh
 
 echo "--//--"
 
-/usr/bin/python3 $PATH/gd_price_generator/gd_price_generator.py
+PYTHONIOENCODING=utf8 "$APP_DIR/.venv/bin/python" "$APP_DIR/app/app.py"
 
 echo "--//--"
 

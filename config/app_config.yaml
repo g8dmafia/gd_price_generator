@@ -1,0 +1,30 @@
+---
+
+user_groups:
+  - group_name: "- 3% от 50000р"
+    row: price-3
+    group_id: 10
+  - group_name: "- 7% от 100000р"
+    row: price-7
+    group_id: 12
+  - group_name: "Мелкий опт от 10шт."
+    row: small_opt_price
+    group_id: 8
+  - group_name: "Опт. от 15000р"
+    row: opt_price
+    group_id: 51
+  - group_name: "-10% от оптовой цены"
+    row: price-10
+    group_id: 23
+  - group_name: "-15% от оптовой цены"
+    row: price-15
+    group_id: 24
+  - group_name: "-20% от оптовой цены"
+    row: price-20
+    group_id: 25
+  - group_name: "-22% от оптовой цены"
+    row: price-22
+    group_id: 26
+  - group_name: "-25% от оптовой цены"
+    row: price-25
+    group_id: 27
