@@ -1,15 +1,12 @@
 from pathlib import Path
 
 from pydantic import Field
-from pydantic.fields import FieldInfo
 from pydantic_settings import (
     BaseSettings,
     PydanticBaseSettingsSource,
     YamlConfigSettingsSource,
 )
-from typing import Any
 
-from pydantic_settings.sources import PydanticBaseEnvSettingsSource
 
 BASE_DIR = Path(__file__).parent.parent.parent
 

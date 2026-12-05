@@ -1,3 +1,7 @@
 #!/bin/bash
+set -euo pipefail
 
-docker exec -it php7.4 pip install -r /app/www/gd_price_generator/requirements.txt
+REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+cd "$REPO_DIR"
+uv sync --frozen

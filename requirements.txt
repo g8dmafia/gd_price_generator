@@ -4,3 +4,5 @@ python-slugify
 natsort
 xlrd
 unicode
+pydantic-settings
+pyyaml

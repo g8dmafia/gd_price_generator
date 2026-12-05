@@ -14,7 +14,8 @@ from functools import reduce
 import re
 
 from settings.base import BASE_DIR
-from settings.base_settings import SIZES, SIZES_K, USER_GROUPS, xls_files_list
+from settings.base_settings import SIZES, SIZES_K, xls_files_list
+from settings.config import get_config
 
 logger = logging.getLogger(__name__)
 
@@ -292,13 +293,13 @@ class PriceGenerator:
         data = np.array([])
         for i, row in self.data_frame.iterrows():
             product_code = self.get_str(row.product_code)
-            for key, value in USER_GROUPS.items():
+            for group in self.user_groups:
                 new_row = {
                     "Product code": product_code,
                     "Language": "ru",
-                    "Price": self.get_int(row[value["row"]]),
+                    "Price": self.get_int(row[group.row]),
                     "Lower limit": 1,
-                    "User group": key,
+                    "User group": group.group_name,
                 }
                 data = np.append(data, np.array(new_row))
 
@@ -335,3 +336,4 @@ class PriceGenerator:
     def __init__(self, media_path=BASE_DIR):
         self.data_frame = pd.DataFrame()
         self.media_path = media_path
+        self.user_groups = get_config().user_groups
