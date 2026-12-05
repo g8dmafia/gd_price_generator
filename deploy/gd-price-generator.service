@@ -1,11 +1,8 @@
 [Unit]
 Description=GD price generator trigger watcher
-After=docker.service
-Requires=docker.service
 
 [Service]
 Type=simple
-User=goooodmafia
 WorkingDirectory=/home/goooodmafia/apps/gd_price_generator
 ExecStart=/home/goooodmafia/apps/gd_price_generator/sh/watch_loop.sh
 Restart=always
@@ -13,4 +10,4 @@ RestartSec=5
 TimeoutStopSec=1800
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
