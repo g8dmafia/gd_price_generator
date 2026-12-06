@@ -21,7 +21,6 @@ mkdir -p "$CONTROL_DIR"
 exec 9>"$CONTROL_DIR/generate.lock"
 flock 9
 
-./sh/make_db_backup.sh
 $COMPOSE run --rm generator
 ./sh/upd_main_price.sh
 ./sh/upd_opt_price.sh
